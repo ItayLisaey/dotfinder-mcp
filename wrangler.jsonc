@@ -1,0 +1,18 @@
+{
+  // https://developers.cloudflare.com/workers/wrangler/configuration/
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "dotfinder-mcp",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-06-11",
+  // nodejs_compat is required by the MCP server SDK (agents/mcp/server).
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // "none" (default) | "bearer" | "oauth". See README for the OAuth swap.
+    "AUTH_MODE": "none"
+  }
+  // For AUTH_MODE=bearer, set the secret out-of-band (never commit it):
+  //   npx wrangler secret put AUTH_TOKEN
+}
